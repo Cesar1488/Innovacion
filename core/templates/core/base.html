@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PymeConecta - Puente Alto{% endblock %}</title>
+    
+    <style>
+        :root {
+            --azul-oscuro: #0b2545;  /* El color principal de PymeConecta */
+            --azul-medio: #134074;   /* Color de acento para botones */
+            --azul-claro: #8da9c4;   /* Detalles y textos secundarios */
+            --fondo-gris: #f4f6f9;   /* Fondo del sitio para que resalten las tarjetas */
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo-gris);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR EXTRAÍDA */
+        .navbar {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar .menu a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .navbar .menu a:hover {
+            color: var(--azul-claro);
+        }
+
+        /* CONTENEDOR FLEXIBLE DINÁMICO */
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* FOOTER EXTRAÍDO */
+        footer {
+            background-color: var(--azul-oscuro);
+            color: var(--azul-claro);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+            border-top: 3px solid var(--azul-medio);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PymeConecta</div>
+        <div class="menu">
+            <a href="/onboarding/">Registrar Pyme</a>
+            <a href="#">Ver Tiendas</a>
+            <a href="#">Ayuda</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        &copy; 2026 PymeConecta - Impulsando el comercio local en Puente Alto.
+    </footer>
+
+</body>
+</html>

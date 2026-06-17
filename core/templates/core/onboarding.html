@@ -1,0 +1,83 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Alta de Tienda Piloto - PymeConecta{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-lg shadow-lg overflow-hidden border-t-8 border-pymeAzulMedio p-8 mt-6">
+    
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-pymeAzulOscuro">Registro de Nueva Pyme</h2>
+        <p class="text-sm text-gray-500 mt-1">Fase de prototipado y validación técnica (UA3).</p>
+    </div>
+
+    <form id="onboardingForm" class="space-y-5">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre de Usuario (Administrador)</label>
+            <input type="text" id="username" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm" placeholder="ej: mara_valdes">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre Comercial de la Tienda</label>
+            <input type="text" id="nombre_tienda" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm" placeholder="ej: Bazar San Carlos">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">RUT Comercial de la Pyme</label>
+            <input type="text" id="rut_comercial" required class="w-full px-4 py-2 border border-gray-300 rounded-md text-sm" placeholder="ej: 76543210-K">
+        </div>
+        <button type="submit" id="btnEnviar" class="w-full bg-pymeAzulMedio hover:bg-pymeAzulOscuro text-white font-bold py-3 px-4 rounded-md text-sm shadow-md transition">
+            Dar de Alta en la Plataforma
+        </button>
+    </form>
+
+    <div id="feedback" class="mt-4 p-4 rounded-md text-sm font-medium hidden"></div>
+</div>
+
+<script>
+    document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feedbackBox = document.getElementById('feedback');
+        const btn = document.getElementById('btnEnviar');
+        
+        btn.disabled = true;
+        btn.innerText = "Procesando peticiones asíncronas...";
+
+        const payload = {
+            username: document.getElementById('username').value,
+            nombre_tienda: document.getElementById('nombre_tienda').value,
+            rut_comercial: document.getElementById('rut_comercial').value
+        };
+
+        const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        try {
+            // AQUÍ SE CONECTA EL FRONTEND CON EL PATH DE LA API EN DJANGO
+            const response = await fetch('/api/registrar-tienda/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            feedbackBox.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+            feedbackBox.innerText = result.message;
+
+            if (response.ok) {
+                feedbackBox.classList.add('bg-green-100', 'text-green-800');
+                document.getElementById('onboardingForm').reset();
+            } else {
+                feedbackBox.classList.add('bg-red-100', 'text-red-800');
+            }
+        } catch (error) {
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.classList.add('bg-red-100', 'text-red-800');
+            feedbackBox.innerText = "Error crítico de comunicación con el servidor.";
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Dar de Alta en la Plataforma";
+        }
+    });
+</script>
+{% endblock %}
