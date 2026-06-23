@@ -1,41 +1,93 @@
-{% extends 'core/base.html' %}
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Catálogo - {{ tienda.nombre_tienda }}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF5E3A",
+                        "on-surface": "#1d1c15",
+                        "on-surface-variant": "#56423c",
+                        "background": "#fff9ee" /* Tono Off-white cálido según el diseño */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-sans antialiased">
 
-{% block title %}Catálogo - {{ tienda.nombre_tienda }}{% endblock %}
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border border-white/60 bg-white/40 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.05)] z-50 flex justify-between items-center py-3 px-6">
+        <a class="font-bold text-xl tracking-tighter text-primary flex items-center gap-2" href="#">
+            <svg class="h-8 w-8" fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="15" stroke="black" stroke-width="2"></circle>
+                <path d="M11 10V22M21 10V22M11 16H21" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+            </svg>
+            <span>Pyme<span class="text-black">Conecta</span></span>
+        </a>
+        <div class="flex items-center gap-4">
+            <span class="text-xs bg-white/80 border border-gray-200 px-3 py-1 rounded-full font-semibold">RUT: {{ tienda.rut_comercial }}</span>
+        </div>
+    </nav>
 
-{% block content %}
-<div class="space-y-6">
-    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-pymeAzulOscuro">
-        <h1 class="text-3xl font-bold text-pymeAzulOscuro">{{ tienda.nombre_tienda }}</h1>
-        <p class="text-sm text-gray-500 mt-1">RUT Comercial Registrado: {{ tienda.rut_comercial }}</p>
-    </div>
+    <main class="max-w-7xl mx-auto px-6 pt-36 pb-24">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Vitrina Autorizada</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mt-4 text-on-surface">
+                {{ tienda.nombre_tienda }}
+            </h1>
+            <p class="text-sm text-on-surface-variant mt-2">
+                Conectado directamente al backend transaccional de Django.
+            </p>
+        </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {% for producto in productos %}
-            <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                <div class="bg-gray-200 h-48 w-full flex items-center justify-center text-gray-400">
-                    <span class="text-sm">Fotografía del Producto</span>
-                </div>
-                <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
-                    <div>
-                        <h3 class="text-lg font-bold text-gray-800">{{ producto.nombre }}</h3>
-                        <p class="text-sm text-gray-600 mt-1">{{ producto.descripcion }}</p>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-center">
-                            <span class="text-xl font-extrabold text-pymeAzulMedio">${{ producto.precio }} CLP</span>
-                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Stock: {{ producto.stock }}</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for producto in productos %}
+                <div class="bg-white/50 backdrop-blur-md rounded-3xl border border-white/60 shadow-[0_8px_24px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col p-6 min-h-[320px] justify-between group hover:scale-[1.01] transition-transform">
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant opacity-60">Producto Piloto</span>
+                            <span class="text-xs font-mono bg-black/5 px-2 py-0.5 rounded">Stock: {{ producto.stock }}</span>
                         </div>
-                        <button class="w-full bg-pymeAzulOscuro hover:bg-pymeAzulMedio text-white text-sm font-semibold py-2 rounded transition">
-                            Comprar con FLOW
+                        <h3 class="text-2xl font-bold text-on-surface tracking-tight">{{ producto.nombre }}</h3>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">{{ producto.descripcion }}</p>
+                    </div>
+
+                    <div class="pt-6 border-t border-black/5 flex items-center justify-between mt-auto">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold uppercase tracking-wider opacity-50">Precio Venta</span>
+                            <span class="text-2xl font-extrabold text-primary">${{ producto.precio }} CLP</span>
+                        </div>
+                        
+                        <button class="bg-white/80 hover:bg-primary hover:text-white border border-gray-200 text-on-surface text-xs font-bold px-5 py-3 rounded-xl transition-all shadow-sm flex items-center gap-2">
+                            <span>Pagar con FLOW</span>
+                            <span class="material-symbols-outlined text-sm">payments</span>
                         </button>
                     </div>
+
                 </div>
-            </div>
-        {% empty %}
-            <div class="col-span-1 md:col-span-3 bg-white p-8 rounded-lg text-center text-gray-500 shadow-md">
-                Esta pyme piloto aún no registra productos en inventario dentro del ecosistema SaaS.
-            </div>
-        {% endfor %}
-    </div>
-</div>
-{% endblock %}
+            {% empty %}
+                <div class="col-span-1 md:col-span-3 bg-white/40 backdrop-blur-xl border border-white/60 p-12 rounded-3xl text-center text-on-surface-variant shadow-sm">
+                    <span class="material-symbols-outlined text-4xl opacity-40 mb-3">storefront</span>
+                    <p class="font-medium">Esta pyme piloto aún no registra productos en inventario dentro de este Tenant.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </main>
+
+    <footer class="border-t border-gray-200/50 bg-white/20 backdrop-blur-md py-6 text-center text-xs text-on-surface-variant">
+        <p>© 2026 PymeConecta Puente Alto. Desarrollado sobre Django Multi-tenant.</p>
+    </footer>
+
+</body>
+</html>
